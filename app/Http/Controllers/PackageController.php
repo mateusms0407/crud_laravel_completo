@@ -12,7 +12,8 @@ class PackageController extends Controller
      */
     public function index()
     {
-        //
+        $package = Package::all();
+        return view("packages.index", compact("package"));
     }
 
     /**
@@ -20,7 +21,7 @@ class PackageController extends Controller
      */
     public function create()
     {
-        //
+        return view("packages.create");
     }
 
     /**
@@ -28,7 +29,8 @@ class PackageController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        Package::create($request->all());
+        return redirect()->route("packages.index");
     }
 
     /**
@@ -44,7 +46,8 @@ class PackageController extends Controller
      */
     public function edit(Package $package)
     {
-        //
+        $package = Package::findOrFail(id);
+        return view("packages.edit", compact("package"));
     }
 
     /**
@@ -52,7 +55,11 @@ class PackageController extends Controller
      */
     public function update(Request $request, Package $package)
     {
-        //
+        $package = Package::findOrFail(id);
+        
+        $package->update($request->all());
+
+        return redirect()->route("packages.index");  
     }
 
     /**
@@ -60,6 +67,10 @@ class PackageController extends Controller
      */
     public function destroy(Package $package)
     {
-        //
+        $package = Package::findOrFail(id);
+        
+        $package->delete();
+
+        return redirect()->route("packages.index");
     }
 }
