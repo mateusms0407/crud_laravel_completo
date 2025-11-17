@@ -6,13 +6,13 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Create packages</h1>
+    <h1>Criar encomendas</h1>
 
     <form action="{{ route('packages.store') }}" method="post">
         @csrf
-        <label for="">Name</label>
+        <label for="">Nome</label>
         <input type="text" name="name">
-        <label for="">Description</label>
+        <label for="">Descrição</label>
         <input type="text" name="description">
         <input type="submit" value="enviar">
     </form>

@@ -7,7 +7,7 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Edit package</h1>
+    <h1>Editar encomendas</h1>
 
     <form action="{{ route('packages.update', $package->id) }}" method="post">
         @method("put")
