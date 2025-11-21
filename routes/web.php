@@ -1,13 +1,28 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\http\controllers\packagecontroller;
 use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\RouteController;
 
 Route::get('/', function () {
-    return "welcome";
+    return view('welcome');
 });
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
+
+
 Route::get("/packages",[PackageController::class,"index"])-> name("packages.index");
 
 Route::get("/packages/create",[PackageController::class,"create"])-> name("packages.create");
@@ -39,3 +54,16 @@ Route::get("/routes/{route}/edit", [RouteController::class, "edit"])->name("rout
 Route::put("/routes/{route}", [RouteController::class, "update"])->name("routes.update");
 
 Route::delete("/routes/{route}", [RouteController::class, "destroy"])->name("routes.destroy");
+
+
+Route::get("/drivers", [DriverController::class, "index"])->name("drivers.index");
+
+Route::get("/drivers/create", [DriverController::class, "create"])->name("drivers.create");
+Route::post("/drivers", [DriverController::class, "store"])->name("drivers.store");
+
+Route::get("/drivers/{driver}/edit", [DriverController::class, "edit"])->name("drivers.edit");
+Route::put("/drivers/{driver}", [DriverController::class, "update"])->name("drivers.update");
+
+Route::delete("/drivers/{driver}", [DriverController::class, "destroy"])->name("drivers.destroy");
+
+

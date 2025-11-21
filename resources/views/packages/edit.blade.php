@@ -12,7 +12,9 @@
     <form action="{{ route('packages.update', $package->id) }}" method="post">
         @method("put")
         @csrf
+        <label for="">Nome</label>
         <input type="text" name="name" value="{{$package->name}}">
+        <label for="">Descrição</label>
         <input type="text" name="description" value="{{$package->description}}">
         <input type="submit" value="enviar">
     </form>

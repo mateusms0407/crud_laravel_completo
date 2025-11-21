@@ -9,13 +9,13 @@
     <h1>Encomendas</h1>
     <ul>
         @foreach ($packages as $package)
-            <li>{{$package->name}} | <a href="{{ route('packages.edit' , $package->id) }}">Editar</a> | 
+            <li>{{$package->name}} | {{$package->description}} | <a href="{{ route('packages.edit' , $package->id) }}">Editar</a> | 
                 <form action="{{ route('packages.destroy', $package->id) }}" method="post">
                     @method("delete") 
                     @csrf 
                     <input class="button" type="submit" value="Excluir">
                 </form>
-                <p>{{$package->description}}</p>
+                <p></p>
             </li>
         @endforeach
     </ul>
