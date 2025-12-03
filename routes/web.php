@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\http\controllers\packagecontroller;
 use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\RouteController;
+use App\Http\Controllers\DriverController;
+use App\Http\Controllers\ClientController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -65,5 +67,17 @@ Route::get("/drivers/{driver}/edit", [DriverController::class, "edit"])->name("d
 Route::put("/drivers/{driver}", [DriverController::class, "update"])->name("drivers.update");
 
 Route::delete("/drivers/{driver}", [DriverController::class, "destroy"])->name("drivers.destroy");
+
+
+Route::get("/clients", [ClientController::class, "index"])->name("clients.index");
+
+Route::get("/clients/create", [ClientController::class, "create"])->name("clients.create");
+Route::post("/clients", [ClientController::class, "store"])->name("clients.store");
+
+Route::get("/clients/{client}/edit", [ClientController::class, "edit"])->name("clients.edit");
+Route::put("/clients/{client}", [ClientController::class, "update"])->name("clients.update");
+
+Route::delete("/clients/{client}", [ClientController::class, "destroy"])->name("clients.destroy");
+
 
 
