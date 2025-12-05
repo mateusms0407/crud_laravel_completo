@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Route;
 use Illuminate\Http\Request;
+use App\Http\Requests\RouteRequest;
 
 class RouteController extends Controller
 {
@@ -27,7 +28,7 @@ class RouteController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(RouteRequest $request)
     {
         Route::create($request->all());
         return redirect()->route("routes.index");
@@ -52,7 +53,7 @@ class RouteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Route $route)
+    public function update(RouteRequest $request, Route $route)
     {
         $route->update($request->all());
 

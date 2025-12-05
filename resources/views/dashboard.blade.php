@@ -49,7 +49,7 @@
             <div class="bg-[#FAF6F0] overflow-hidden shadow-xl sm:rounded-xl border border-[#D9CBBE]">
                 <div class="p-8 text-[#4B3A2F]">
 
-                    <h3 class="text-2xl font-extrabold mb-8 border-b-2 pb-3">📊 Resumo de Quantidade</h3>
+                    <h3 class="text-2xl font-extrabold mb-8 border-b-2 pb-3"> Resumo de Quantidade</h3>
 
                     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
 

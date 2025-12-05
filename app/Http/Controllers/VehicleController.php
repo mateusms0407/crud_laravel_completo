@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Vehicle;
 use Illuminate\Http\Request;
+use App\Http\Requests\VehicleRequest;
 
 class VehicleController extends Controller
 {
@@ -27,7 +28,7 @@ class VehicleController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(VehicleRequest $request)
     {
         Vehicle::create($request->all());
         return redirect()->route("vehicles.index");
@@ -52,7 +53,7 @@ class VehicleController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Vehicle $vehicle)
+    public function update(VehicleRequest $request, Vehicle $vehicle)
     {
         $vehicle->update($request->all());
 

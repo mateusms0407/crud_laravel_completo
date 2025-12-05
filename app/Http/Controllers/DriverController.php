@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Driver;
 use Illuminate\Http\Request;
+use App\Http\Requests\DriverRequest;
 
 class DriverController extends Controller
 {
@@ -27,7 +28,7 @@ class DriverController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(DriverRequest $request)
     {
         Driver::create($request->all());
         return redirect()->route("drivers.index");
@@ -52,7 +53,7 @@ class DriverController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Driver $driver)
+    public function update(DriverRequest $request, Driver $driver)
     {
         $driver->update($request->all());
 
